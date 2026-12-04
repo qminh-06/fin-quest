@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from fin_quest.main import app
 from fin_quest.schemas import SimulationRequest
 from fin_quest.simulation import run_simulation
