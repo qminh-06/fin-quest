@@ -9,6 +9,7 @@ description = "Financial life-decision simulator for young Vietnamese people"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.110",
+  "opentelemetry-api>=1.44,<1.46",
   "numpy>=1.26",
   "pydantic>=2.6",
   "sqlalchemy>=2.0",
