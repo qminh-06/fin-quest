@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fin-quest.local/schemas/assumptions.vn.schema.json",
+  "title": "Fin Quest Vietnam assumptions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "as_of", "assumptions"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "assumptions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/assumption"
+      }
+    }
+  },
+  "$defs": {
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "source_url", "as_of", "verified"],
+      "properties": {
+        "value": {
+          "oneOf": [
+            {"type": "number"},
+            {
+              "type": "array",
+              "items": {"type": "number"}
+            },
+            {"type": "null"}
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "todo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"verified": {"const": false}}},
+          "then": {"required": ["todo"]}
+        },
+        {
+          "if": {"properties": {"verified": {"const": true}}},
+          "then": {
+            "properties": {
+              "source_url": {"format": "uri", "minLength": 1}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

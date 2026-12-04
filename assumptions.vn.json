@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "as_of": "2026-12-04",
+  "assumptions": {
+    "personal_income_tax.monthly_personal_deduction": {
+      "value": 15500000,
+      "unit": "VND/month",
+      "source_url": "",
+      "as_of": "2026-12-04",
+      "verified": false,
+      "todo": "TODO: add the primary source URL before treating this value as verified."
+    },
+    "personal_income_tax.monthly_dependent_deduction": {
+      "value": 6200000,
+      "unit": "VND/dependent/month",
+      "source_url": "",
+      "as_of": "2026-12-04",
+      "verified": false,
+      "todo": "TODO: add the primary source URL before treating this value as verified."
+    },
+    "personal_income_tax.progressive_rates": {
+      "value": [0.05, 0.1, 0.2, 0.3, 0.35],
+      "unit": "fraction",
+      "source_url": "",
+      "as_of": "2026-12-04",
+      "verified": false,
+      "todo": "TODO: add the primary source URL before treating these rates as verified."
+    },
+    "personal_income_tax.bracket_thresholds": {
+      "value": null,
+      "unit": "VND/month",
+      "source_url": "",
+      "as_of": "2026-12-04",
+      "verified": false,
+      "todo": "TODO: verify and enter the progressive bracket thresholds."
+    },
+    "payroll_insurance.rates": {
+      "value": null,
+      "unit": "fraction",
+      "source_url": "",
+      "as_of": "2026-12-04",
+      "verified": false,
+      "todo": "TODO: verify and enter applicable employee and employer insurance rates."
+    }
+  }
+}
